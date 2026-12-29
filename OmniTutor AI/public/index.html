@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OmniTutor AI</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <strong class="brand" data-i18n="brand">Zukko AI</strong>
+      <div class="header-actions">
+        <button id="demo" type="button" class="demo-button" data-i18n="demo">Demo ko‘rinish</button>
+        <button id="menu" type="button" class="menu-button" data-i18n="sessions">Sessiyalar</button>
+      </div>
+    </div>
+  </header>
+  <aside id="sidebar">
+    <div class="sidebar-head">
+      <strong data-i18n="sessions">Sessiyalar</strong>
+      <button id="new" type="button" class="new-session" data-i18n="newTest">Yangi test</button>
+    </div>
+    <ul id="session-list" aria-label="Sessiyalar"></ul>
+    <span id="health" class="badge mid">Tekshirilmoqda</span>
+  </aside>
+  <main>
+    <div class="hero-copy">
+      <h1 data-i18n="heroTitle">Mavzuni yozing, test tayyor</h1>
+      <p data-i18n="heroSubtitle">Savollar, javob variantlari va izohlar bir joyda.</p>
+    </div>
+    <div class="study-layout">
+      <form id="quiz-form" class="setup-card">
+        <label><span data-i18n="topic">Mavzu</span>
+          <input name="topic" minlength="2" maxlength="120" required autocomplete="off" data-i18n-placeholder="topicPlaceholder" placeholder="Masalan, fotosintez">
+        </label>
+        <fieldset>
+          <legend data-i18n="level">Daraja</legend>
+          <div class="segment" id="grade-control">
+            <button type="button" data-grade="" data-i18n="easy">Oson</button>
+            <button type="button" data-grade="8" class="active" data-i18n="medium">O‘rtacha</button>
+            <button type="button" data-grade="11" data-i18n="hard">Qiyin</button>
+          </div>
+        </fieldset>
+        <label><span data-i18n="grade">Sinf</span>
+          <select name="grade" id="grade-select">
+            <option value="">Tanlanmagan</option>
+            <option value="1">1-sinf</option><option value="2">2-sinf</option><option value="3">3-sinf</option>
+            <option value="4">4-sinf</option><option value="5">5-sinf</option><option value="6">6-sinf</option>
+            <option value="7">7-sinf</option><option value="8" selected>8-sinf</option><option value="9">9-sinf</option>
+            <option value="10">10-sinf</option><option value="11">11-sinf</option><option value="12">12-sinf</option>
+          </select>
+        </label>
+        <label><span data-i18n="language">Til</span>
+          <select name="language" id="language-select"></select>
+        </label>
+        <fieldset>
+          <legend data-i18n="questionCount">Savollar soni</legend>
+          <div class="count-control" id="count-control">
+            <button type="button" data-count="5">5</button>
+            <button type="button" data-count="10" class="active">10</button>
+            <button type="button" data-count="15">15</button>
+            <button type="button" data-count="20">20</button>
+            <button type="button" id="custom-count-button" data-i18n="other">Boshqa</button>
+          </div>
+          <label id="custom-count-wrap" hidden>
+            <span data-i18n="enterCount">1–100 sonini kiriting</span>
+            <input id="custom-count" type="number" min="3" max="100" step="1" inputmode="numeric" data-i18n-placeholder="countPlaceholder" placeholder="Masalan, 25">
+          </label>
+        </fieldset>
+        <select name="count" id="count-select" aria-label="Savollar soni" hidden>
+          <option value="3">3 ta</option><option value="5">5 ta</option><option value="7">7 ta</option>
+          <option value="10" selected>10 ta</option><option value="15">15 ta</option><option value="20">20 ta</option>
+        </select>
+        <div class="actions">
+          <button id="start" class="primary start-button" data-i18n="createTest">Testni yaratish</button>
+          <button id="cancel" type="button" class="danger" hidden data-i18n="cancel">Bekor qilish</button>
+        </div>
+        <p id="status" role="status"></p>
+        <p class="muted ai-note" data-i18n="aiNote">AI xato qilishi mumkin. Muhim javoblarni tekshiring.</p>
+      </form>
+      <section id="quiz-view" class="quiz-card" hidden></section>
+    </div>
+  </main>
+</body>
+</html>
